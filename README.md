@@ -2,6 +2,14 @@
 
 Predicts fantasy points distributions and optimizes lineups using advanced ML.
 
+AI fantasy basketball simulator:
+
+**Tech:** Flask, TensorFlow/Keras, NumPy, Pandas, Plotly
+
+**Features:** Mixture Density Networks, Monte Carlo simulations, integer programming for lineup optimization
+
+**Scale:** 10K+ lineup simulations on NBA data, real-time dashboards for 50+ testers
+
 ## Data Requirements
 Provide `nba_stats.csv` with columns:
 
