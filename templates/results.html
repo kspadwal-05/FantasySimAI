@@ -1,25 +1,48 @@
 {% extends 'base.html' %}
 {% block content %}
 <h2>Simulation Results</h2>
-<div class="card mb-3">
+<div class="card mb-4">
   <div class="card-body">
-    <h5 class="card-title">Projected Fantasy Points</h5>
-    <ul class="list-group">
-      <li class="list-group-item">Mean: {{ summary.mean }}</li>
-      <li class="list-group-item">5th Percentile: {{ summary["5th"] }}</li>
-      <li class="list-group-item">95th Percentile: {{ summary["95th"] }}</li>
-    </ul>
+    <h5 class="card-title">Simulated Fantasy Points</h5>
+    <p class="text-muted mb-3">
+      {{ "{:,}".format(n_sim) }} Monte Carlo runs of the combined fantasy points of the
+      {{ n_players }} selected player{{ '' if n_players == 1 else 's' }} over their games played.
+    </p>
+    <div class="row text-center mb-3">
+      <div class="col"><div class="text-muted small">5th percentile</div><div class="fs-4">{{ summary["5th"] }}</div></div>
+      <div class="col"><div class="text-muted small">Mean</div><div class="fs-4 fw-bold">{{ summary.mean }}</div></div>
+      <div class="col"><div class="text-muted small">95th percentile</div><div class="fs-4">{{ summary["95th"] }}</div></div>
+    </div>
+    {{ histogram|safe }}
   </div>
 </div>
 
-<h3>Optimal Lineup (Under Salary Cap)</h3>
-<ul class="list-group">
-  {% for p in picks %}
-  <li class="list-group-item d-flex justify-content-between align-items-center">
-    {{ player_map[p] }}
-    <span class="badge bg-primary">${{ salary_map[p] }}</span>
-  </li>
-  {% endfor %}
-</ul>
-<a href="/" class="btn btn-secondary mt-4">← Try Again</a>
+<h3>Optimal Lineup</h3>
+<p class="text-muted">
+  Highest total expected fantasy points per game from your selection with a salary cap of
+  ${{ "{:,}".format(budget) }}{% if roster_size %} and exactly {{ roster_size }} players{% endif %}.
+</p>
+<table class="table table-striped bg-white">
+  <thead>
+    <tr><th>Player</th><th>Team</th><th class="text-end">Expected FP / game</th><th class="text-end">Salary</th></tr>
+  </thead>
+  <tbody>
+    {% for p in lineup %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.team }}</td>
+      <td class="text-end">{{ p.expected_fp }}</td>
+      <td class="text-end">${{ "{:,}".format(p.salary) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr class="fw-bold">
+      <td colspan="2">Total ({{ lineup|length }} players)</td>
+      <td class="text-end">{{ total_fp }}</td>
+      <td class="text-end">${{ "{:,}".format(total_salary) }}</td>
+    </tr>
+  </tfoot>
+</table>
+<a href="/" class="btn btn-secondary mt-2">&larr; Try Again</a>
 {% endblock %}
