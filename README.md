@@ -115,3 +115,7 @@ templates/       Jinja templates (Bootstrap 5 from a CDN)
 tests/           pytest suite
 docs/            screenshots
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
